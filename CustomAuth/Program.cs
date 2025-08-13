@@ -1,3 +1,10 @@
+
+using Cryptography.Orchestration.Interface;
+using Cryptography.Orchestration.Implementation;
+using AuthNZ.Orchestration.Implementation;
+using AuthNZ.Orchestration.Interface;
+using Security.Services.Interface;
+using CustomAuth.DI;
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
@@ -6,6 +13,8 @@ builder.Services.AddControllers();
 // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
+DI.DIRegister(builder);
+
 
 var app = builder.Build();
 
